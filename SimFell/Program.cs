@@ -96,11 +96,10 @@ public class Program
     public void ApplicationLoop()
     {
         bool exit = false;
-        string directory = Directory.GetCurrentDirectory();
 
         while (!exit)
         {
-            var fileMap = GetSimfellFiles(directory);
+            var fileMap = GetSimfellFiles();
             var files = fileMap.Values.ToList();
 
             files.Add("Refresh File List");
@@ -131,9 +130,10 @@ public class Program
         }
     }
 
-    private Dictionary<string, string> GetSimfellFiles(string directory)
+    private Dictionary<string, string> GetSimfellFiles()
     {
-        string configsPath = Path.Combine(directory, "Configs");
+        string baseDir = AppContext.BaseDirectory;
+        string configsPath = Path.Combine(baseDir, "Configs");
         var fileMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         if (!Directory.Exists(configsPath))
